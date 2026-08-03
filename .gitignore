@@ -7,9 +7,9 @@ id_ed25519*
 *.env
 .env.*
 wazuh-certs/
-velociraptor/server.config.yaml
-velociraptor/client.config.yaml
-velociraptor/*.pem
+**/velociraptor/server.config.yaml
+**/velociraptor/client.config.yaml
+**/velociraptor/*.pem
 secrets/
 
 # Large raw capture / dump clutter

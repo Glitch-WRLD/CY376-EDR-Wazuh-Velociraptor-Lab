@@ -18,8 +18,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ClientConfigPath,
 
-    [string]$VelociraptorVersion = "0.75",
-    [string]$DownloadUrl = "https://github.com/Velocidex/velociraptor/releases/latest/download/velociraptor-windows-amd64.exe"
+    [string]$VelociraptorVersion = "0.77.1",
+    [string]$DownloadUrl = "https://github.com/Velocidex/velociraptor/releases/download/v$VelociraptorVersion/velociraptor-v$VelociraptorVersion-windows-amd64.exe"
 )
 
 $ErrorActionPreference = "Stop"

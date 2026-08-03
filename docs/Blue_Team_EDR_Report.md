@@ -248,9 +248,23 @@ interview):
     and the manager's REST API (`:55000`) issued a valid JWT via
     `/security/user/authenticate`.
 
-*[Remainder of this section — Velociraptor server setup, Windows agent enrollment,
-threat simulation, and evidence harvesting steps — appended once those phases are
-complete.]*
+12. Deployed Velociraptor server v0.77.1 as a standalone binary rather than via
+    Docker — no official/trustworthy Velociraptor Docker Hub image exists (checked and
+    ruled out before proceeding), and the project's own documentation treats the
+    standalone binary as the standard deployment path. Config was generated with
+    `velociraptor config generate`, then the default `localhost` addresses in the
+    `Client.server_urls`, `GUI.bind_address`/`public_url`, and `Frontend.hostname`
+    fields were corrected to the VM's real address so the GUI (8889) and client
+    frontend (8000) are reachable from the Windows host rather than only from
+    inside the VM. An administrator account was created via
+    `velociraptor user add admin <password> --role administrator`, and the frontend
+    (which also serves the GUI) was started detached from the SSH session for the
+    same reason described in step 9. A client config was then exported with
+    `velociraptor config client` for use by
+    `scripts/Install-VelociraptorClient.ps1` on the Windows endpoint.
+
+*[Remainder of this section — Windows agent enrollment, threat simulation, and
+evidence harvesting steps — appended once those phases are complete.]*
 
 ---
 
@@ -339,7 +353,27 @@ and re-tested rather than left as a theoretical rule that was never confirmed wo
 - `scripts/Install-VelociraptorClient.ps1` — installs the Velociraptor client using
   the enrollment config exported from the server.
 
-*[Velociraptor server configuration excerpt to be appended once deployed.]*
+### 4.6 Velociraptor server configuration (excerpt)
+
+Full generated config is not committed (`configs/velociraptor/server.config.yaml` and
+`client.config.yaml` are git-ignored — they embed the CA and TLS material for this
+lab instance). The addresses that needed correcting from their `localhost` defaults:
+
+```yaml
+Client:
+  server_urls:
+  - https://192.168.232.130:8000/     # was https://localhost:8000/
+
+GUI:
+  bind_address: 0.0.0.0               # was 127.0.0.1 (unreachable from outside the VM)
+  bind_port: 8889
+  public_url: https://192.168.232.130:8889/app/index.html
+
+Frontend:
+  hostname: 192.168.232.130           # was localhost
+  bind_address: 0.0.0.0
+  bind_port: 8000
+```
 
 ---
 

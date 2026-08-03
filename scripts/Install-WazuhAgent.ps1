@@ -14,7 +14,7 @@
 #Requires -RunAsAdministrator
 
 param(
-    [string]$ManagerAddress = "172.20.10.4",
+    [string]$ManagerAddress = "192.168.232.130",
     [string]$AgentVersion   = "4.14.7-1"
 )
 
