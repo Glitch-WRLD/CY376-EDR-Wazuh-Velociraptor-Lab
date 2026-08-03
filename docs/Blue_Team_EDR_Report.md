@@ -445,6 +445,16 @@ Frontend:
 
 ## 5. Results and Findings
 
+All screenshots in this section are cropped to the terminal/browser content only,
+per the course formatting guidelines (Section 1.3) — window chrome, the taskbar, and
+unrelated desktop icons have been cut out. A second evidence-gathering pass was run
+during report finalization to capture these live, since the original session captured
+raw JSON but not terminal screenshots; the four simulated techniques (Section 3.3,
+step 15) were re-run for this purpose using the exact same reversible scripts
+(`scripts/Invoke-ThreatSimulation.ps1`), and the resulting fresh alerts corroborate
+the original findings independently, on a different day and after the mid-project
+restart discussed in Section 5.8.
+
 ### 5.1 Deployment Health (Table 1)
 
 | Component | Check | Result |
@@ -462,6 +472,32 @@ describes two cases (the Velociraptor client service, and the OpenSearch securit
 plugin) where that distinction mattered: both looked healthy from a surface check
 and were not, until checked properly.
 
+![Figure 1 — Wazuh dashboard, live capture](../evidence/screenshots/fig01_wazuh_dashboard_login.png)
+
+**Figure 1.** Wazuh dashboard's branded loading screen, captured live from
+`https://192.168.232.130/`, corroborating the HTTP 302/live-dashboard row in Table 1
+with a visual artifact rather than a curl status code alone.
+
+![Figure 2 — docker ps showing all three Wazuh containers healthy](../evidence/screenshots/fig02_docker_ps.png)
+
+**Figure 2.** `docker ps` on the Ubuntu Server backend, showing all three Wazuh
+containers (`dashboard`, `indexer`, `manager`) with `Status: Up`, matching the
+three-container single-node architecture described in Section 4.2.
+
+![Figure 3 — indexer cluster health and Wazuh agent list](../evidence/screenshots/fig03_cluster_health_agent.png)
+
+**Figure 3.** Indexer `_cluster/health` reporting `"status": "green"`, and the
+manager's own `agent_control -l` listing agent `WRLD` as `Active` — the same two
+checks as Table 1, rows 1 and 4. The credential used for the indexer query is
+described but not echoed on screen, consistent with the credential-hygiene
+recommendation in Section 6.4.
+
+![Figure 4 — UFW firewall status](../evidence/screenshots/fig04_ufw_status.png)
+
+**Figure 4.** `ufw status verbose` on the Ubuntu Server backend, confirming the
+default-deny posture and the exact allow-list from Section 3.2/Appendix C — nothing
+beyond SSH, the Wazuh ports, and the Velociraptor ports is reachable.
+
 ### 5.2 T1059.001 — Encoded PowerShell Execution
 
 Running a base64-encoded `Write-Output` command on the endpoint produced alerts from
@@ -475,6 +511,12 @@ Running a base64-encoded `Write-Output` command on the endpoint produced alerts 
 
 Raw evidence: `evidence/wazuh/T1059.001_encoded_powershell_rule92057.json`,
 `evidence/wazuh/T1059.001_custom_rule100101.json`.
+
+![Figure 5 — Encoded PowerShell command executed on the monitored endpoint](../evidence/screenshots/fig05_t1059_encoded_powershell.png)
+
+**Figure 5.** The benign base64-encoded command from
+`Invoke-EncodedPowerShell` executing on the Windows endpoint, decoding to a
+timestamped `Write-Output` string — the exact trigger for rules 92057/100101.
 
 A notable side-finding: because this entire lab session was itself conducted through
 an AI coding assistant whose tool layer invokes every PowerShell command via
@@ -502,6 +544,22 @@ immediately after confirming detection (`Remove-LocalUser`), consistent with thi
 being a detection exercise on the lab's own monitored endpoint, not a persistence
 attempt.
 
+![Figure 6 — Local test account created and confirmed on the endpoint](../evidence/screenshots/fig06_t1136_account_creation.png)
+
+**Figure 6.** `New-SimulatedLocalAccount` creating `edrlab_testuser`, followed by
+`Get-LocalUser` confirming it as `Enabled: True` immediately before cleanup — the
+exact trigger for built-in rule 60109 and custom rule 100102 (Figure 7).
+
+![Figure 7 — Wazuh alert query confirming fresh detections](../evidence/screenshots/fig07_wazuh_alert_confirmation.png)
+
+**Figure 7.** A direct Elasticsearch query against the indexer, re-run for this
+report, returning rule **92057** (level 12, "Powershell.exe spawned a powershell
+process which executed a base64 encoded command" — Figure 5) and rule **100102**
+(level 10, the custom account-creation rule — Figure 6) with `@timestamp` values
+seconds apart from the corresponding simulation runs, independently corroborating
+both detections on a fresh run rather than relying solely on the original session's
+exported JSON.
+
 ### 5.4 T1547.001 — Registry Run-Key Persistence (Unresolved Gap)
 
 Staging `HKCU:\...\CurrentVersion\Run\EDRLabSimulatedEntry` was logged correctly by
@@ -522,6 +580,21 @@ subscription has no explicit filter that would exclude Event ID 13 specifically.
 legitimate, reproducible result (staged twice, same outcome both times) and belongs
 in Section 6 as a concrete recommendation for anyone deploying this stack for real.
 
+![Figure 8 — Registry Run-key entry staged and confirmed locally](../evidence/screenshots/fig08_t1547_registry.png)
+
+**Figure 8.** `New-SimulatedRegistryPersistence` staging the Run-key value, followed
+by `Get-ItemProperty` confirming it exists at
+`HKCU:\...\CurrentVersion\Run\EDRLabSimulatedEntry` — reversed immediately after
+Figure 9 was captured.
+
+![Figure 9 — Sysmon Event ID 13 confirming local logging of the registry write](../evidence/screenshots/fig09_t1547_sysmon_local.png)
+
+**Figure 9.** `Get-WinEvent` against the local `Microsoft-Windows-Sysmon/Operational`
+channel, showing the exact Event ID 13 record (`RuleName: T1060,RunKey`,
+`EventType: SetValue`, `TargetObject` ending in `...EDRLabSimulatedEntry`) that
+Sysmon logged correctly — and that never reached Wazuh, which is the gap this
+subsection documents.
+
 ### 5.5 T1046/T1018 — Local Network Reconnaissance
 
 `arp -a`, an established-connections listing, and a small subnet sweep were run
@@ -534,6 +607,12 @@ five-host sweep may not have produced the sustained connection pattern its
 network activity regardless of whether Wazuh alerted on it, which is itself a
 relevant point for Section 6: a SIEM alert rule and an on-demand DFIR query cover
 different failure modes of the same visibility problem.
+
+![Figure 10 — Local network reconnaissance commands](../evidence/screenshots/fig10_t1046_network_recon.png)
+
+**Figure 10.** `Invoke-SimulatedNetworkRecon` output: the ARP table (showing the lab
+VM at `192.168.232.130` as a known neighbor) and a sample of established TCP
+connections, matching the technique described in Section 3.3, step 15.
 
 ### 5.6 Velociraptor Artifact Collection (Table 2)
 
@@ -551,6 +630,15 @@ client binary's offline `artifacts collect` mode directly on the endpoint (Veloc
 packages results as a `.zip` "container" even when the output path is named `.json`;
 the actual per-artifact JSON is inside `results/`).
 
+![Figure 11 — Live Velociraptor VQL query on the endpoint](../evidence/screenshots/fig11_velociraptor_vql.png)
+
+**Figure 11.** `velociraptor.exe query`, run directly against the endpoint's own
+client binary, listing Sysmon/Wazuh-agent/Velociraptor processes (all running as
+`NT AUTHORITY\SYSTEM`, as expected for services) and confirming two live
+established connections: the Velociraptor client to its server on port 8000, and
+the Wazuh agent to its manager on port 1514 — the same pipeline Figure 3 confirms
+from the server side.
+
 ### 5.7 MITRE ATT&CK Coverage Summary (Table 3)
 
 | Technique | Tactic | Detected? | Source |
@@ -559,13 +647,6 @@ the actual per-artifact JSON is inside `results/`).
 | T1136.001 — Create Account: Local Account | Persistence | Yes | Built-in rule 60109 + custom rule 100102 |
 | T1547.001 — Boot/Logon Autostart: Registry Run Key | Persistence | No (pipeline gap) | Sysmon logged locally; never reached Wazuh |
 | T1046 / T1018 — Network/Remote System Discovery | Discovery | Partial | Not alerted by Wazuh; captured by Velociraptor Netstat |
-
-![Figure 1 — Wazuh dashboard, live capture from https://192.168.232.130/](../evidence/screenshots/wazuh_dashboard_login.png)
-
-**Figure 1** (`evidence/screenshots/wazuh_dashboard_login.png`) — the Wazuh dashboard's
-branded loading screen, captured directly from `https://192.168.232.130/` with a
-headless browser, corroborating the HTTP 302/live-dashboard claim in Table 1 with a
-visual artifact rather than a curl status code alone.
 
 ### 5.8 Operational Resilience Note — Unplanned Restart Mid-Project
 
@@ -938,4 +1019,14 @@ committed under `evidence/`:
 | `evidence/velociraptor/Windows.Detection.Mutants_Handles.json` | Mutant/handle hunting artifact |
 | `evidence/velociraptor/Windows.Detection.Mutants_ObjectTree.json` | Mutant/handle object-tree sub-query |
 | `evidence/velociraptor/Windows.Network.Netstat.json` | Live connection table |
-| `evidence/screenshots/wazuh_dashboard_login.png` | Figure 1 — Wazuh dashboard, live capture |
+| `evidence/screenshots/fig01_wazuh_dashboard_login.png` | Figure 1 — Wazuh dashboard, live capture |
+| `evidence/screenshots/fig02_docker_ps.png` | Figure 2 — `docker ps`, three healthy containers |
+| `evidence/screenshots/fig03_cluster_health_agent.png` | Figure 3 — indexer cluster health + agent list |
+| `evidence/screenshots/fig04_ufw_status.png` | Figure 4 — UFW firewall status |
+| `evidence/screenshots/fig05_t1059_encoded_powershell.png` | Figure 5 — T1059.001 execution |
+| `evidence/screenshots/fig06_t1136_account_creation.png` | Figure 6 — T1136.001 account creation |
+| `evidence/screenshots/fig07_wazuh_alert_confirmation.png` | Figure 7 — fresh Wazuh alert query confirmation |
+| `evidence/screenshots/fig08_t1547_registry.png` | Figure 8 — T1547.001 registry key staged |
+| `evidence/screenshots/fig09_t1547_sysmon_local.png` | Figure 9 — Sysmon Event ID 13, local confirmation |
+| `evidence/screenshots/fig10_t1046_network_recon.png` | Figure 10 — T1046/T1018 network reconnaissance |
+| `evidence/screenshots/fig11_velociraptor_vql.png` | Figure 11 — live Velociraptor VQL query |
