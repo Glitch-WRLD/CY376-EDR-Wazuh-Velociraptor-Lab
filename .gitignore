@@ -1,0 +1,29 @@
+# Secrets and credentials - never commit real keys/passwords/tokens
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*password*.txt
+*.env
+.env.*
+wazuh-certs/
+velociraptor/server.config.yaml
+velociraptor/client.config.yaml
+velociraptor/*.pem
+secrets/
+
+# Large raw capture / dump clutter
+*.pcap
+*.pcapng
+evidence/**/*.raw
+evidence/**/*.dmp
+*.zip
+*.7z
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+
+# Docker local volumes if ever mounted
+volumes/
