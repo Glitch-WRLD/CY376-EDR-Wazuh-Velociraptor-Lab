@@ -38,6 +38,27 @@ $msiArgs = @(
 )
 Start-Process msiexec.exe -ArgumentList $msiArgs -Wait -NoNewWindow
 
+Write-Host "[*] Adding Sysmon eventchannel localfile block to ossec.conf..."
+# NOTE: the agent's default ossec.conf only collects Application/Security/System
+# channels - NOT Microsoft-Windows-Sysmon/Operational. Without this block, Sysmon
+# logs correctly on the endpoint but the resulting events never reach the manager at
+# all (see Blue_Team_EDR_Report.md Section 3.3, step 16, for how this was discovered).
+$ossecConfPath = "C:\Program Files (x86)\ossec-agent\ossec.conf"
+$sysmonBlock = @"
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+"@
+$ossecConf = Get-Content -Path $ossecConfPath -Raw
+if ($ossecConf -notmatch "Microsoft-Windows-Sysmon/Operational") {
+    $ossecConf = $ossecConf -replace "</ossec_config>", "$sysmonBlock`r`n</ossec_config>"
+    Set-Content -Path $ossecConfPath -Value $ossecConf -NoNewline
+    Write-Host "[+] Sysmon localfile block added."
+} else {
+    Write-Host "[=] Sysmon localfile block already present, skipping."
+}
+
 Write-Host "[*] Starting Wazuh agent service..."
 Set-Service -Name WazuhSvc -StartupType Automatic
 Start-Service -Name WazuhSvc
