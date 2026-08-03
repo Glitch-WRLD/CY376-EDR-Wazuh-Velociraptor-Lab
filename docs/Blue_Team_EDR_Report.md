@@ -230,6 +230,24 @@ interview):
   progress output — which is noted in Section 6 as a reason a production deployment
   should pull through an authenticated Docker Hub account or a local registry mirror.
 
+10. After all three containers reported "Started," the indexer's OpenSearch Security
+    plugin did not auto-initialize on its own (`_cluster/health` returned "OpenSearch
+    Security not initialized" and the indexer log repeated "Not yet initialized (you
+    may need to run securityadmin)"). This was resolved by running the bundled
+    `securityadmin.sh` tool manually inside the indexer container against the mounted
+    admin certificate and the full `opensearch-security` config directory. The first
+    attempt used the tool's legacy transport port (9300) and failed with `Not a valid
+    protocol version: This is not an HTTP port` — this security-admin version (`v7`)
+    talks to the cluster over the REST/HTTPS port (9200) instead. Re-run against 9200
+    succeeded, updating all 10 config types and bringing the cluster to `GREEN`. The
+    dashboard container was stopped for the duration of this step to reduce contention
+    on the 2 vCPU host, then restarted afterward.
+11. Verified end-to-end health rather than assuming a successful `docker compose up`
+    meant a working stack: indexer `_cluster/health` returned `"status": "green"`;
+    the dashboard returned HTTP 302 (its normal login redirect) on `https://<vm-ip>/`;
+    and the manager's REST API (`:55000`) issued a valid JWT via
+    `/security/user/authenticate`.
+
 *[Remainder of this section — Velociraptor server setup, Windows agent enrollment,
 threat simulation, and evidence harvesting steps — appended once those phases are
 complete.]*
