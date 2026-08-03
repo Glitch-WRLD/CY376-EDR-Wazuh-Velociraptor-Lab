@@ -27,10 +27,11 @@ function Invoke-EncodedPowerShell {
 # --- T1136.001 - Create Account: Local Account
 function New-SimulatedLocalAccount {
     $userName = "edrlab_testuser"
-    $password = ConvertTo-SecureString ([System.Web.Security.Membership]::GeneratePassword(16,4)) -AsPlainText -Force
+    $randomPassword = ([System.Guid]::NewGuid().ToString("N").Substring(0,12) + "!Aa1")
+    $password = ConvertTo-SecureString $randomPassword -AsPlainText -Force
     Write-Host "[T1136.001] Creating local test account '$userName'..."
     New-LocalUser -Name $userName -Password $password -FullName "EDR Lab Test Account" `
-        -Description "Created by CY376 EDR lab simulation - safe to delete" -ErrorAction Stop
+        -Description "CY376 EDR lab test - safe to delete" -ErrorAction Stop
 }
 
 function Remove-SimulatedLocalAccount {

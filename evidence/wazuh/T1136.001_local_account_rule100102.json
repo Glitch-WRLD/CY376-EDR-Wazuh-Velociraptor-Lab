@@ -1,0 +1,198 @@
+{
+  "took" : 8,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 3,
+    "successful" : 3,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 2,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [
+      {
+        "_index" : "wazuh-alerts-4.x-2026.08.03",
+        "_id" : "TcJ9xp8BtP_Orf9b41XK",
+        "_score" : null,
+        "_source" : {
+          "agent" : {
+            "ip" : "192.168.232.1",
+            "name" : "WRLD",
+            "id" : "001"
+          },
+          "manager" : {
+            "name" : "wazuh.manager"
+          },
+          "data" : {
+            "win" : {
+              "eventdata" : {
+                "subjectLogonId" : "0x351fe1",
+                "targetUserName" : "edrlab_testuser",
+                "subjectUserSid" : "S-1-5-21-3016988401-4093324846-3008850180-1001",
+                "subjectDomainName" : "WRLD",
+                "targetDomainName" : "WRLD",
+                "targetSid" : "S-1-5-21-3016988401-4093324846-3008850180-1008",
+                "subjectUserName" : "franc"
+              },
+              "system" : {
+                "eventID" : "4722",
+                "keywords" : "0x8020000000000000",
+                "providerGuid" : "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "level" : "0",
+                "channel" : "Security",
+                "opcode" : "0",
+                "message" : "\"A user account was enabled.\r\n\r\nSubject:\r\n\tSecurity ID:\t\tS-1-5-21-3016988401-4093324846-3008850180-1001\r\n\tAccount Name:\t\tfranc\r\n\tAccount Domain:\t\tWRLD\r\n\tLogon ID:\t\t0x351FE1\r\n\r\nTarget Account:\r\n\tSecurity ID:\t\tS-1-5-21-3016988401-4093324846-3008850180-1008\r\n\tAccount Name:\t\tedrlab_testuser\r\n\tAccount Domain:\t\tWRLD\"",
+                "version" : "0",
+                "systemTime" : "2026-08-03T07:19:21.7157210Z",
+                "eventRecordID" : "861219",
+                "threadID" : "5332",
+                "computer" : "WRLD",
+                "task" : "13824",
+                "processID" : "1444",
+                "severityValue" : "AUDIT_SUCCESS",
+                "providerName" : "Microsoft-Windows-Security-Auditing"
+              }
+            }
+          },
+          "rule" : {
+            "firedtimes" : 2,
+            "mail" : false,
+            "level" : 10,
+            "description" : "CY376 Lab: Local test account creation matches simulated adversary technique (MITRE ATT&CK T1136.001)",
+            "groups" : [
+              "local",
+              "cy376_edr_lab"
+            ],
+            "mitre" : {
+              "technique" : [
+                "Local Account"
+              ],
+              "id" : [
+                "T1136.001"
+              ],
+              "tactic" : [
+                "Persistence"
+              ]
+            },
+            "id" : "100102"
+          },
+          "decoder" : {
+            "name" : "windows_eventchannel"
+          },
+          "full_log" : "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4722\",\"version\":\"0\",\"level\":\"0\",\"task\":\"13824\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-08-03T07:19:21.7157210Z\",\"eventRecordID\":\"861219\",\"processID\":\"1444\",\"threadID\":\"5332\",\"channel\":\"Security\",\"computer\":\"WRLD\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"A user account was enabled.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-3016988401-4093324846-3008850180-1001\\r\\n\\tAccount Name:\\t\\tfranc\\r\\n\\tAccount Domain:\\t\\tWRLD\\r\\n\\tLogon ID:\\t\\t0x351FE1\\r\\n\\r\\nTarget Account:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-3016988401-4093324846-3008850180-1008\\r\\n\\tAccount Name:\\t\\tedrlab_testuser\\r\\n\\tAccount Domain:\\t\\tWRLD\\\"\"},\"eventdata\":{\"targetUserName\":\"edrlab_testuser\",\"targetDomainName\":\"WRLD\",\"targetSid\":\"S-1-5-21-3016988401-4093324846-3008850180-1008\",\"subjectUserSid\":\"S-1-5-21-3016988401-4093324846-3008850180-1001\",\"subjectUserName\":\"franc\",\"subjectDomainName\":\"WRLD\",\"subjectLogonId\":\"0x351fe1\"}}}",
+          "input" : {
+            "type" : "log"
+          },
+          "@timestamp" : "2026-08-03T07:19:22.661Z",
+          "location" : "EventChannel",
+          "id" : "1785741562.10164236",
+          "timestamp" : "2026-08-03T07:19:22.661+0000"
+        },
+        "sort" : [
+          1785741562661
+        ]
+      },
+      {
+        "_index" : "wazuh-alerts-4.x-2026.08.03",
+        "_id" : "TMJ9xp8BtP_Orf9b41XK",
+        "_score" : null,
+        "_source" : {
+          "agent" : {
+            "ip" : "192.168.232.1",
+            "name" : "WRLD",
+            "id" : "001"
+          },
+          "manager" : {
+            "name" : "wazuh.manager"
+          },
+          "data" : {
+            "win" : {
+              "eventdata" : {
+                "subjectLogonId" : "0x351fe1",
+                "scriptPath" : "%%1793",
+                "passwordLastSet" : "%%1794",
+                "homeDirectory" : "%%1793",
+                "userParameters" : "%%1793",
+                "subjectDomainName" : "WRLD",
+                "displayName" : "%%1793",
+                "accountExpires" : "%%1794",
+                "homePath" : "%%1793",
+                "samAccountName" : "edrlab_testuser",
+                "targetUserName" : "edrlab_testuser",
+                "subjectUserSid" : "S-1-5-21-3016988401-4093324846-3008850180-1001",
+                "primaryGroupId" : "513",
+                "logonHours" : "%%1797",
+                "targetDomainName" : "WRLD",
+                "profilePath" : "%%1793",
+                "userWorkstations" : "%%1793",
+                "oldUacValue" : "0x0",
+                "newUacValue" : "0x15",
+                "targetSid" : "S-1-5-21-3016988401-4093324846-3008850180-1008",
+                "userAccountControl" : "    %%2080    %%2082    %%2084",
+                "subjectUserName" : "franc"
+              },
+              "system" : {
+                "eventID" : "4720",
+                "keywords" : "0x8020000000000000",
+                "providerGuid" : "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+                "level" : "0",
+                "channel" : "Security",
+                "opcode" : "0",
+                "message" : "\"A user account was created.\r\n\r\nSubject:\r\n\tSecurity ID:\t\tS-1-5-21-3016988401-4093324846-3008850180-1001\r\n\tAccount Name:\t\tfranc\r\n\tAccount Domain:\t\tWRLD\r\n\tLogon ID:\t\t0x351FE1\r\n\r\nNew Account:\r\n\tSecurity ID:\t\tS-1-5-21-3016988401-4093324846-3008850180-1008\r\n\tAccount Name:\t\tedrlab_testuser\r\n\tAccount Domain:\t\tWRLD\r\n\r\nAttributes:\r\n\tSAM Account Name:\tedrlab_testuser\r\n\tDisplay Name:\t\t<value not set>\r\n\tUser Principal Name:\t-\r\n\tHome Directory:\t\t<value not set>\r\n\tHome Drive:\t\t<value not set>\r\n\tScript Path:\t\t<value not set>\r\n\tProfile Path:\t\t<value not set>\r\n\tUser Workstations:\t<value not set>\r\n\tPassword Last Set:\t<never>\r\n\tAccount Expires:\t\t<never>\r\n\tPrimary Group ID:\t513\r\n\tAllowed To Delegate To:\t-\r\n\tOld UAC Value:\t\t0x0\r\n\tNew UAC Value:\t\t0x15\r\n\tUser Account Control:\t\r\n\t\tAccount Disabled\r\n\t\t'Password Not Required' - Enabled\r\n\t\t'Normal Account' - Enabled\r\n\tUser Parameters:\t<value not set>\r\n\tSID History:\t\t-\r\n\tLogon Hours:\t\tAll\r\n\r\nAdditional Information:\r\n\tPrivileges\t\t-\"",
+                "version" : "0",
+                "systemTime" : "2026-08-03T07:19:21.7103123Z",
+                "eventRecordID" : "861218",
+                "threadID" : "5332",
+                "computer" : "WRLD",
+                "task" : "13824",
+                "processID" : "1444",
+                "severityValue" : "AUDIT_SUCCESS",
+                "providerName" : "Microsoft-Windows-Security-Auditing"
+              }
+            }
+          },
+          "rule" : {
+            "firedtimes" : 1,
+            "mail" : false,
+            "level" : 10,
+            "description" : "CY376 Lab: Local test account creation matches simulated adversary technique (MITRE ATT&CK T1136.001)",
+            "groups" : [
+              "local",
+              "cy376_edr_lab"
+            ],
+            "mitre" : {
+              "technique" : [
+                "Local Account"
+              ],
+              "id" : [
+                "T1136.001"
+              ],
+              "tactic" : [
+                "Persistence"
+              ]
+            },
+            "id" : "100102"
+          },
+          "decoder" : {
+            "name" : "windows_eventchannel"
+          },
+          "full_log" : "{\"win\":{\"system\":{\"providerName\":\"Microsoft-Windows-Security-Auditing\",\"providerGuid\":\"{54849625-5478-4994-a5ba-3e3b0328c30d}\",\"eventID\":\"4720\",\"version\":\"0\",\"level\":\"0\",\"task\":\"13824\",\"opcode\":\"0\",\"keywords\":\"0x8020000000000000\",\"systemTime\":\"2026-08-03T07:19:21.7103123Z\",\"eventRecordID\":\"861218\",\"processID\":\"1444\",\"threadID\":\"5332\",\"channel\":\"Security\",\"computer\":\"WRLD\",\"severityValue\":\"AUDIT_SUCCESS\",\"message\":\"\\\"A user account was created.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-3016988401-4093324846-3008850180-1001\\r\\n\\tAccount Name:\\t\\tfranc\\r\\n\\tAccount Domain:\\t\\tWRLD\\r\\n\\tLogon ID:\\t\\t0x351FE1\\r\\n\\r\\nNew Account:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-3016988401-4093324846-3008850180-1008\\r\\n\\tAccount Name:\\t\\tedrlab_testuser\\r\\n\\tAccount Domain:\\t\\tWRLD\\r\\n\\r\\nAttributes:\\r\\n\\tSAM Account Name:\\tedrlab_testuser\\r\\n\\tDisplay Name:\\t\\t<value not set>\\r\\n\\tUser Principal Name:\\t-\\r\\n\\tHome Directory:\\t\\t<value not set>\\r\\n\\tHome Drive:\\t\\t<value not set>\\r\\n\\tScript Path:\\t\\t<value not set>\\r\\n\\tProfile Path:\\t\\t<value not set>\\r\\n\\tUser Workstations:\\t<value not set>\\r\\n\\tPassword Last Set:\\t<never>\\r\\n\\tAccount Expires:\\t\\t<never>\\r\\n\\tPrimary Group ID:\\t513\\r\\n\\tAllowed To Delegate To:\\t-\\r\\n\\tOld UAC Value:\\t\\t0x0\\r\\n\\tNew UAC Value:\\t\\t0x15\\r\\n\\tUser Account Control:\\t\\r\\n\\t\\tAccount Disabled\\r\\n\\t\\t'Password Not Required' - Enabled\\r\\n\\t\\t'Normal Account' - Enabled\\r\\n\\tUser Parameters:\\t<value not set>\\r\\n\\tSID History:\\t\\t-\\r\\n\\tLogon Hours:\\t\\tAll\\r\\n\\r\\nAdditional Information:\\r\\n\\tPrivileges\\t\\t-\\\"\"},\"eventdata\":{\"targetUserName\":\"edrlab_testuser\",\"targetDomainName\":\"WRLD\",\"targetSid\":\"S-1-5-21-3016988401-4093324846-3008850180-1008\",\"subjectUserSid\":\"S-1-5-21-3016988401-4093324846-3008850180-1001\",\"subjectUserName\":\"franc\",\"subjectDomainName\":\"WRLD\",\"subjectLogonId\":\"0x351fe1\",\"samAccountName\":\"edrlab_testuser\",\"displayName\":\"%%1793\",\"homeDirectory\":\"%%1793\",\"homePath\":\"%%1793\",\"scriptPath\":\"%%1793\",\"profilePath\":\"%%1793\",\"userWorkstations\":\"%%1793\",\"passwordLastSet\":\"%%1794\",\"accountExpires\":\"%%1794\",\"primaryGroupId\":\"513\",\"oldUacValue\":\"0x0\",\"newUacValue\":\"0x15\",\"userAccountControl\":\"    %%2080    %%2082    %%2084\",\"userParameters\":\"%%1793\",\"logonHours\":\"%%1797\"}}}",
+          "input" : {
+            "type" : "log"
+          },
+          "@timestamp" : "2026-08-03T07:19:22.660Z",
+          "location" : "EventChannel",
+          "id" : "1785741562.10159380",
+          "timestamp" : "2026-08-03T07:19:22.660+0000"
+        },
+        "sort" : [
+          1785741562660
+        ]
+      }
+    ]
+  }
+}

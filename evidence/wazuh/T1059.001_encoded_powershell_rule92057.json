@@ -1,0 +1,213 @@
+{
+  "took" : 12,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 3,
+    "successful" : 3,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 2,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [
+      {
+        "_index" : "wazuh-alerts-4.x-2026.08.03",
+        "_id" : "OsJ0xp8BtP_Orf9baFSZ",
+        "_score" : null,
+        "_source" : {
+          "agent" : {
+            "ip" : "192.168.232.1",
+            "name" : "WRLD",
+            "id" : "001"
+          },
+          "manager" : {
+            "name" : "wazuh.manager"
+          },
+          "data" : {
+            "win" : {
+              "eventdata" : {
+                "originalFileName" : "PowerShell.EXE",
+                "image" : "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "product" : "Microsoft® Windows® Operating System",
+                "parentProcessGuid" : "{3ae9007f-3e8e-6a70-b618-000000005f00}",
+                "description" : "Windows PowerShell",
+                "logonGuid" : "{3ae9007f-1306-6a6f-e11f-350000000000}",
+                "parentCommandLine" : "C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \\\"try { $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8' } catch {}; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { try { $OutputEncoding = [System.Text.UTF8Encoding]::new() } catch {}; if ($null -ne $PSStyle) { try { $PSStyle.OutputRendering = 'PlainText' } catch {} } }; $command = 'Write-Output \\\\\\\"CY376-EDR-Lab-Simulated-Execution-RuleFix\\\\\\\"' $bytes   = [System.Text.Encoding]::Unicode.GetBytes($command) $encoded = [Convert]::ToBase64String($bytes) powershell.exe -NoProfile -EncodedCommand $encoded ; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 } ; (Get-Location).Path | Out-File -FilePath 'C:\\\\Users\\\\franc\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\claude-pwd-ps-25dc' -Encoding utf8 -NoNewline ; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { $host.SetShouldExit($_ec) } else { exit $_ec }\\\"",
+                "processGuid" : "{3ae9007f-3e8e-6a70-b718-000000005f00}",
+                "logonId" : "0x351fe1",
+                "parentProcessId" : "24408",
+                "processId" : "31708",
+                "currentDirectory" : "C:\\\\Users\\\\franc\\\\OneDrive\\\\Desktop\\\\EDR_LAB\\\\repo\\\\",
+                "utcTime" : "2026-08-03 07:09:02.287",
+                "hashes" : "MD5=A97E6573B97B44C96122BFA543A82EA1,SHA256=0FF6F2C94BC7E2833A5F7E16DE1622E5DBA70396F31C7D5F56381870317E8C46,IMPHASH=AFACF6DC9041114B198160AAB4D0AE77",
+                "parentImage" : "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "company" : "Microsoft Corporation",
+                "commandLine" : "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAEMAWQAzADcANgAtAEUARABSAC0ATABhAGIALQBTAGkAbQB1AGwAYQB0AGUAZAAtAEUAeABlAGMAdQB0AGkAbwBuAC0AUgB1AGwAZQBGAGkAeAAiAA==",
+                "integrityLevel" : "High",
+                "fileVersion" : "10.0.26100.5074 (WinBuild.160101.0800)",
+                "user" : "WRLD\\\\franc",
+                "terminalSessionId" : "1",
+                "parentUser" : "WRLD\\\\franc"
+              },
+              "system" : {
+                "eventID" : "1",
+                "keywords" : "0x8000000000000000",
+                "providerGuid" : "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "level" : "4",
+                "channel" : "Microsoft-Windows-Sysmon/Operational",
+                "opcode" : "0",
+                "message" : "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-08-03 07:09:02.287\r\nProcessGuid: {3ae9007f-3e8e-6a70-b718-000000005f00}\r\nProcessId: 31708\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nFileVersion: 10.0.26100.5074 (WinBuild.160101.0800)\r\nDescription: Windows PowerShell\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: PowerShell.EXE\r\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAEMAWQAzADcANgAtAEUARABSAC0ATABhAGIALQBTAGkAbQB1AGwAYQB0AGUAZAAtAEUAeABlAGMAdQB0AGkAbwBuAC0AUgB1AGwAZQBGAGkAeAAiAA==\r\nCurrentDirectory: C:\\Users\\franc\\OneDrive\\Desktop\\EDR_LAB\\repo\\\r\nUser: WRLD\\franc\r\nLogonGuid: {3ae9007f-1306-6a6f-e11f-350000000000}\r\nLogonId: 0x351FE1\r\nTerminalSessionId: 1\r\nIntegrityLevel: High\r\nHashes: MD5=A97E6573B97B44C96122BFA543A82EA1,SHA256=0FF6F2C94BC7E2833A5F7E16DE1622E5DBA70396F31C7D5F56381870317E8C46,IMPHASH=AFACF6DC9041114B198160AAB4D0AE77\r\nParentProcessGuid: {3ae9007f-3e8e-6a70-b618-000000005f00}\r\nParentProcessId: 24408\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"try { $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8' } catch {}; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { try { $OutputEncoding = [System.Text.UTF8Encoding]::new() } catch {}; if ($null -ne $PSStyle) { try { $PSStyle.OutputRendering = 'PlainText' } catch {} } }; $command = 'Write-Output \\\"CY376-EDR-Lab-Simulated-Execution-RuleFix\\\"'\n$bytes   = [System.Text.Encoding]::Unicode.GetBytes($command)\n$encoded = [Convert]::ToBase64String($bytes)\npowershell.exe -NoProfile -EncodedCommand $encoded\n; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }\n; (Get-Location).Path | Out-File -FilePath 'C:\\Users\\franc\\AppData\\Local\\Temp\\claude\\claude-pwd-ps-25dc' -Encoding utf8 -NoNewline\n; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { $host.SetShouldExit($_ec) } else { exit $_ec }\"\r\nParentUser: WRLD\\franc\"",
+                "version" : "5",
+                "systemTime" : "2026-08-03T07:09:02.2882119Z",
+                "eventRecordID" : "3735",
+                "threadID" : "18816",
+                "computer" : "WRLD",
+                "task" : "1",
+                "processID" : "21288",
+                "severityValue" : "INFORMATION",
+                "providerName" : "Microsoft-Windows-Sysmon"
+              }
+            }
+          },
+          "rule" : {
+            "firedtimes" : 1,
+            "mail" : true,
+            "level" : 12,
+            "description" : "Powershell.exe spawned a powershell process which executed a base64 encoded command",
+            "groups" : [
+              "sysmon",
+              "sysmon_eid1_detections",
+              "windows"
+            ],
+            "mitre" : {
+              "technique" : [
+                "PowerShell"
+              ],
+              "id" : [
+                "T1059.001"
+              ],
+              "tactic" : [
+                "Execution"
+              ]
+            },
+            "id" : "92057"
+          },
+          "decoder" : {
+            "name" : "windows_eventchannel"
+          },
+          "input" : {
+            "type" : "log"
+          },
+          "@timestamp" : "2026-08-03T07:09:02.901Z",
+          "location" : "EventChannel",
+          "id" : "1785740942.8194580",
+          "timestamp" : "2026-08-03T07:09:02.901+0000"
+        },
+        "sort" : [
+          1785740942901
+        ]
+      },
+      {
+        "_index" : "wazuh-alerts-4.x-2026.08.03",
+        "_id" : "x8Jtxp8BtP_Orf9b3VP7",
+        "_score" : null,
+        "_source" : {
+          "agent" : {
+            "ip" : "192.168.232.1",
+            "name" : "WRLD",
+            "id" : "001"
+          },
+          "manager" : {
+            "name" : "wazuh.manager"
+          },
+          "data" : {
+            "win" : {
+              "eventdata" : {
+                "originalFileName" : "PowerShell.EXE",
+                "image" : "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "product" : "Microsoft® Windows® Operating System",
+                "parentProcessGuid" : "{3ae9007f-3ce0-6a70-4918-000000005f00}",
+                "description" : "Windows PowerShell",
+                "logonGuid" : "{3ae9007f-1306-6a6f-e11f-350000000000}",
+                "parentCommandLine" : "C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \\\"try { $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8' } catch {}; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { try { $OutputEncoding = [System.Text.UTF8Encoding]::new() } catch {}; if ($null -ne $PSStyle) { try { $PSStyle.OutputRendering = 'PlainText' } catch {} } }; $command = 'Write-Output \\\\\\\"CY376-EDR-Lab-Simulated-Execution-Final\\\\\\\"' $bytes   = [System.Text.Encoding]::Unicode.GetBytes($command) $encoded = [Convert]::ToBase64String($bytes) powershell.exe -NoProfile -EncodedCommand $encoded ; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 } ; (Get-Location).Path | Out-File -FilePath 'C:\\\\Users\\\\franc\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\claude-pwd-ps-3423' -Encoding utf8 -NoNewline ; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { $host.SetShouldExit($_ec) } else { exit $_ec }\\\"",
+                "processGuid" : "{3ae9007f-3ce1-6a70-4f18-000000005f00}",
+                "logonId" : "0x351fe1",
+                "parentProcessId" : "30372",
+                "processId" : "20912",
+                "currentDirectory" : "C:\\\\Users\\\\franc\\\\OneDrive\\\\Desktop\\\\EDR_LAB\\\\repo\\\\",
+                "utcTime" : "2026-08-03 07:01:53.376",
+                "hashes" : "MD5=A97E6573B97B44C96122BFA543A82EA1,SHA256=0FF6F2C94BC7E2833A5F7E16DE1622E5DBA70396F31C7D5F56381870317E8C46,IMPHASH=AFACF6DC9041114B198160AAB4D0AE77",
+                "parentImage" : "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+                "company" : "Microsoft Corporation",
+                "commandLine" : "\\\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\\\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAEMAWQAzADcANgAtAEUARABSAC0ATABhAGIALQBTAGkAbQB1AGwAYQB0AGUAZAAtAEUAeABlAGMAdQB0AGkAbwBuAC0ARgBpAG4AYQBsACIA",
+                "integrityLevel" : "High",
+                "fileVersion" : "10.0.26100.5074 (WinBuild.160101.0800)",
+                "user" : "WRLD\\\\franc",
+                "terminalSessionId" : "1",
+                "parentUser" : "WRLD\\\\franc"
+              },
+              "system" : {
+                "eventID" : "1",
+                "keywords" : "0x8000000000000000",
+                "providerGuid" : "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}",
+                "level" : "4",
+                "channel" : "Microsoft-Windows-Sysmon/Operational",
+                "opcode" : "0",
+                "message" : "\"Process Create:\r\nRuleName: -\r\nUtcTime: 2026-08-03 07:01:53.376\r\nProcessGuid: {3ae9007f-3ce1-6a70-4f18-000000005f00}\r\nProcessId: 20912\r\nImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nFileVersion: 10.0.26100.5074 (WinBuild.160101.0800)\r\nDescription: Windows PowerShell\r\nProduct: Microsoft® Windows® Operating System\r\nCompany: Microsoft Corporation\r\nOriginalFileName: PowerShell.EXE\r\nCommandLine: \"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAEMAWQAzADcANgAtAEUARABSAC0ATABhAGIALQBTAGkAbQB1AGwAYQB0AGUAZAAtAEUAeABlAGMAdQB0AGkAbwBuAC0ARgBpAG4AYQBsACIA\r\nCurrentDirectory: C:\\Users\\franc\\OneDrive\\Desktop\\EDR_LAB\\repo\\\r\nUser: WRLD\\franc\r\nLogonGuid: {3ae9007f-1306-6a6f-e11f-350000000000}\r\nLogonId: 0x351FE1\r\nTerminalSessionId: 1\r\nIntegrityLevel: High\r\nHashes: MD5=A97E6573B97B44C96122BFA543A82EA1,SHA256=0FF6F2C94BC7E2833A5F7E16DE1622E5DBA70396F31C7D5F56381870317E8C46,IMPHASH=AFACF6DC9041114B198160AAB4D0AE77\r\nParentProcessGuid: {3ae9007f-3ce0-6a70-4918-000000005f00}\r\nParentProcessId: 30372\r\nParentImage: C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\r\nParentCommandLine: C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"try { $PSDefaultParameterValues['Out-File:Encoding'] = 'utf8' } catch {}; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { try { $OutputEncoding = [System.Text.UTF8Encoding]::new() } catch {}; if ($null -ne $PSStyle) { try { $PSStyle.OutputRendering = 'PlainText' } catch {} } }; $command = 'Write-Output \\\"CY376-EDR-Lab-Simulated-Execution-Final\\\"'\n$bytes   = [System.Text.Encoding]::Unicode.GetBytes($command)\n$encoded = [Convert]::ToBase64String($bytes)\npowershell.exe -NoProfile -EncodedCommand $encoded\n; $_ec = if ($null -ne $LASTEXITCODE) { $LASTEXITCODE } elseif ($?) { 0 } else { 1 }\n; (Get-Location).Path | Out-File -FilePath 'C:\\Users\\franc\\AppData\\Local\\Temp\\claude\\claude-pwd-ps-3423' -Encoding utf8 -NoNewline\n; if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') { $host.SetShouldExit($_ec) } else { exit $_ec }\"\r\nParentUser: WRLD\\franc\"",
+                "version" : "5",
+                "systemTime" : "2026-08-03T07:01:53.3771034Z",
+                "eventRecordID" : "3419",
+                "threadID" : "18816",
+                "computer" : "WRLD",
+                "task" : "1",
+                "processID" : "21288",
+                "severityValue" : "INFORMATION",
+                "providerName" : "Microsoft-Windows-Sysmon"
+              }
+            }
+          },
+          "rule" : {
+            "firedtimes" : 1,
+            "mail" : true,
+            "level" : 12,
+            "description" : "Powershell.exe spawned a powershell process which executed a base64 encoded command",
+            "groups" : [
+              "sysmon",
+              "sysmon_eid1_detections",
+              "windows"
+            ],
+            "mitre" : {
+              "technique" : [
+                "PowerShell"
+              ],
+              "id" : [
+                "T1059.001"
+              ],
+              "tactic" : [
+                "Execution"
+              ]
+            },
+            "id" : "92057"
+          },
+          "decoder" : {
+            "name" : "windows_eventchannel"
+          },
+          "input" : {
+            "type" : "log"
+          },
+          "@timestamp" : "2026-08-03T07:01:54.099Z",
+          "location" : "EventChannel",
+          "id" : "1785740514.7388614",
+          "timestamp" : "2026-08-03T07:01:54.099+0000"
+        },
+        "sort" : [
+          1785740514099
+        ]
+      }
+    ]
+  }
+}

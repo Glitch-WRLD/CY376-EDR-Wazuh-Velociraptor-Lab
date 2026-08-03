@@ -1,0 +1,86 @@
+{
+  "took" : 10,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 3,
+    "successful" : 3,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 1753,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [ ]
+  },
+  "aggregations" : {
+    "by_rule" : {
+      "doc_count_error_upper_bound" : 3,
+      "sum_other_doc_count" : 502,
+      "buckets" : [
+        {
+          "key" : "A process was created.",
+          "doc_count" : 1157
+        },
+        {
+          "key" : "Executable file dropped in folder commonly used by malware",
+          "doc_count" : 35
+        },
+        {
+          "key" : "Powershell was used to delete files or directories",
+          "doc_count" : 12
+        },
+        {
+          "key" : "Powershell process created an executable file in Windows root folder",
+          "doc_count" : 10
+        },
+        {
+          "key" : "C:\\\\Windows\\\\SysWOW64\\\\SecEdit.exe binary in a suspicious location launched by C:\\\\Windows\\\\SysWOW64\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe",
+          "doc_count" : 8
+        },
+        {
+          "key" : "CY376 Lab: Encoded PowerShell command execution detected (MITRE ATT&CK T1059.001)",
+          "doc_count" : 5
+        },
+        {
+          "key" : "Discovery activity executed",
+          "doc_count" : 4
+        },
+        {
+          "key" : "Software protection service scheduled successfully.",
+          "doc_count" : 4
+        },
+        {
+          "key" : "User account changed",
+          "doc_count" : 4
+        },
+        {
+          "key" : "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Allow Basic authentication' is set to 'Disabled'.",
+          "doc_count" : 2
+        },
+        {
+          "key" : "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Allow unencrypted traffic' is set to 'Disabled'.",
+          "doc_count" : 2
+        },
+        {
+          "key" : "CIS Microsoft Windows 11 Enterprise Benchmark v3.0.0: Ensure 'Choose how BitLocker-protected operating system drives can be recovered: Allow data recovery agent' is set to 'Enabled: False'.",
+          "doc_count" : 2
+        },
+        {
+          "key" : "Domain Users Group Changed",
+          "doc_count" : 2
+        },
+        {
+          "key" : "Service startup type was changed",
+          "doc_count" : 2
+        },
+        {
+          "key" : "Windows application error event.",
+          "doc_count" : 2
+        }
+      ]
+    }
+  }
+}
