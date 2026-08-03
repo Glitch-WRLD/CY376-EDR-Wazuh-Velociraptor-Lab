@@ -1,10 +1,21 @@
+![UMaT Logo](assets/umat_logo.png)
+
+**UNIVERSITY OF MINES AND TECHNOLOGY (UMaT)**
+
+**TARKWA, GHANA**
+
 **Building an Endpoint Detection and Response (EDR) Lab with Open-Source Tools (Wazuh/Velociraptor)**
 
 **Francis Kwame Acquaah**
+
 **Index Number: FCM.41.018.006.23**
+
 **Team Role: Blue Team**
+
 **Course: CY376 — Network Monitoring, Security and Auditing**
+
 **Date: August 3, 2026**
+
 **Repository: https://github.com/Glitch-WRLD/CY376-EDR-Wazuh-Velociraptor-Lab**
 
 ---
