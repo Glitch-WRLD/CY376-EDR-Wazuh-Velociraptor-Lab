@@ -1,53 +1,78 @@
 # Presentation Outline — CY376 Blue Team EDR Lab
-**Francis Kwame Acquaah — FCM.41.018.006.23 — 10 minutes, ~8 slides**
+**Francis Kwame Acquaah — FCM.41.018.006.23 — 10 minutes, 8 slides**
 
-*[Placeholder — final talking points and timings to be filled in once results are
-captured. Draft structure below follows the course guidance: one slide on the
-objective, one to two on setup, three to five on results with evidence on screen, one
-on recommendations, one to close.]*
+Repo: https://github.com/Glitch-WRLD/CY376-EDR-Wazuh-Velociraptor-Lab
+Full report: `docs/Blue_Team_EDR_Report.pdf`
 
 ## Slide 1 — Problem / Objective (~1 min)
-- Why EDR matters: network-perimeter tools can't see what happens on the endpoint
-  after something is already executing.
-- Objective: deploy a working open-source EDR stack (Wazuh + Velociraptor), prove it
-  actually detects real attacker techniques, not just that it installs.
+- Network-perimeter tools (firewalls, edge IDS/IPS) have limited visibility once an
+  attacker is already executing code on a host — EDR closes that gap.
+- Objective: build a working open-source EDR stack (Wazuh + Velociraptor) and *prove*
+  it actually detects real attacker techniques end-to-end, not just that it installs.
 
 ## Slide 2 — Lab Setup (~1.5 min)
-- Topology: Windows 11 physical host (monitored endpoint) + Ubuntu Server VM (Wazuh +
-  Velociraptor backend, Docker).
-- Tools: Wazuh 4.14.7 (indexer/manager/dashboard), Velociraptor, Sysmon
-  (SwiftOnSecurity config).
-- [Diagram from report Section 3.2]
+- Topology: Windows 11 physical host (monitored endpoint: Sysmon + Wazuh agent +
+  Velociraptor client) + Ubuntu Server 26.04 VM under VMware Workstation (Wazuh
+  indexer/manager/dashboard + Velociraptor server, all Docker/UFW-fronted).
+- Tools: Wazuh 4.14.7, Velociraptor, Sysmon (SwiftOnSecurity config).
+- Diagram: report Section 3.2.
 
 ## Slide 3 — Simulated Techniques (MITRE ATT&CK) (~1 min)
-- T1059.001 PowerShell (encoded execution)
-- T1136.001 Local account creation
-- T1547.001 Registry Run-key persistence (staged, reversible)
-- T1046/T1018 Network reconnaissance
-- All safe/reversible, run only on the lab's own monitored endpoint.
+- T1059.001 — encoded PowerShell execution
+- T1136.001 — local account creation
+- T1547.001 — registry Run-key persistence (staged, then removed)
+- T1046/T1018 — local network reconnaissance
+- All safe, reversible, run only on the lab's own monitored endpoint — a detection
+  exercise, not an offensive one.
 
 ## Slide 4 — Results: Wazuh Detections (~1.5 min)
-- [Screenshot: Wazuh dashboard alert list]
-- [Screenshot/table: specific rule IDs fired, mapped to ATT&CK technique]
+- T1059.001 and T1136.001 both confirmed by a built-in rule *and* a custom rule
+  (92057/100101 and 60109/100102) — Figure/Table references: report Section 5.2–5.3.
+- Getting the custom rules working surfaced 3 real bugs: an unanchored regex, a
+  copy-pasted wrong parent rule ID, and a `frequency` rule that crashed
+  `wazuh-analysisd` when given the wrong parent tag (report Section 4.4).
+- Alert-volume finding: 1,157 process-creation events and 35 level-15 "critical"
+  alerts in one session, almost none related to the actual simulations — real,
+  measured evidence for alert fatigue (Section 6.1).
 
 ## Slide 5 — Results: Velociraptor Findings (~1.5 min)
-- [Screenshot: Windows.System.Pslist / Windows.Detection.Mutants / Windows.Network.Netstat
-  VQL query output]
-- What Velociraptor surfaced that the SIEM alerts alone didn't.
+- `Windows.System.Pslist`, `Windows.Detection.Mutants`, `Windows.Network.Netstat` run
+  directly against the endpoint (Section 5.6).
+- Netstat independently confirmed the network-recon activity from Slide 3 even where
+  Wazuh's own frequency rule did not alert — SIEM alerting and on-demand DFIR hunting
+  cover different failure modes of the same visibility problem (Section 6.6).
 
 ## Slide 6 — Gaps / What Didn't Get Caught (~1 min)
-- Honest account of any technique that wasn't detected cleanly on the first pass, and
-  what rule/config change fixed it (or would).
+- T1547.001 (registry Run-key): Sysmon logged it correctly *locally* on the endpoint,
+  but it never reached the Wazuh indexer at all — a real, reproducible pipeline gap,
+  still open (Section 5.4/6.3).
+- Two apparent rule failures (100101, 100102) turned out to be false negatives caused
+  by querying Elasticsearch incorrectly, not the rules themselves — caught only by an
+  independent cross-check (Section 6.2).
+- Bonus, unplanned: a mid-project host restart proved the Velociraptor server's
+  detached process doesn't survive a reboot the way the Docker-managed Wazuh stack
+  does (Section 5.8/6.5).
 
 ## Slide 7 — Blue Team Recommendations (~1 min)
-- 3-4 concrete, prioritized recommendations for a real SOC based on what this lab
-  showed (e.g., audit policy hardening, rule tuning, alert-to-ticket workflow).
+1. Tune/suppress high-volume default rules before they bury the two that matter.
+2. Treat a "no alert" result as unverified until cross-checked with an independent
+   query.
+3. Close the T1547.001 pipeline gap — don't claim registry-persistence coverage until
+   it's re-verified end-to-end.
+4. Rotate default vendor credentials (`SecretPassword`, `kibanaserver`, etc.) before
+   any deployment leaves an isolated lab network.
+5. Run Velociraptor (and any DFIR server) as a real `systemd` service, not a detached
+   foreground process.
 
 ## Slide 8 — Close (~0.5 min)
-- One-sentence recap of what was proven.
-- Repo link: https://github.com/Glitch-WRLD/CY376-EDR-Wazuh-Velociraptor-Lab
+- Built and validated a working open-source EDR pipeline end-to-end: 2 of 4 techniques
+  cleanly detected by two independent rule sources, 1 caught only by DFIR hunting, 1
+  honestly reported as an open gap.
+- Repo: https://github.com/Glitch-WRLD/CY376-EDR-Wazuh-Velociraptor-Lab
 
 ---
 **Interview prep reminder:** be ready to explain, live, every command/script/config in
-the repo (per Section 3.2 of the course guidelines) — not just what it does but why
-that choice was made over an alternative.
+the repo — not just what it does but why that choice was made over an alternative
+(e.g., why `if_matched_group` instead of `if_group` for rule 100104; why Velociraptor
+was deployed as a standalone binary instead of Docker; why the custom rules overlap
+with rules Wazuh already ships built-in).
