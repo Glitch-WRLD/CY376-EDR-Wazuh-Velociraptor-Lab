@@ -1,0 +1,53 @@
+<!--
+  CY376 Blue Team EDR Lab - custom Wazuh detection rules.
+  These sit on top of Wazuh's built-in Sysmon/Windows decoders and rule sets; they add
+  MITRE ATT&CK-tagged, lab-specific correlation for the techniques simulated in
+  scripts/Invoke-ThreatSimulation.ps1, rather than re-implementing detections Wazuh's
+  stock ruleset already provides for Sysmon/Windows Security events.
+  Group ID range 100100-100199 is reserved for this lab, per Wazuh's own convention of
+  starting custom rule IDs above 100000 to avoid colliding with built-in rule IDs.
+-->
+<group name="local,cy376_edr_lab,">
+
+  <!-- T1059.001 - encoded PowerShell execution (Sysmon Event ID 1: process creation) -->
+  <rule id="100101" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)-(e|enc|encodedcommand)\s+[A-Za-z0-9+/=]{20,}</field>
+    <description>CY376 Lab: Encoded PowerShell command execution detected (MITRE ATT&CK T1059.001)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- T1136.001 - local account creation (Windows Security Event ID 4720) -->
+  <rule id="100102" level="10">
+    <if_sid>60122</if_sid>
+    <match>edrlab_testuser</match>
+    <description>CY376 Lab: Local test account creation matches simulated adversary technique (MITRE ATT&CK T1136.001)</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+
+  <!-- T1547.001 - Run key registry persistence (Sysmon Event ID 13: registry value set) -->
+  <rule id="100103" level="12">
+    <if_group>sysmon_event13</if_group>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\CurrentVersion\\Run\\EDRLabSimulatedEntry</field>
+    <description>CY376 Lab: Registry Run-key persistence staged (MITRE ATT&CK T1547.001)</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+  </rule>
+
+  <!-- T1046/T1018 - local network reconnaissance (Sysmon Event ID 3: network connection, high fan-out) -->
+  <rule id="100104" level="8" frequency="4" timeframe="30">
+    <if_matched_sid>61305</if_matched_sid>
+    <same_source_ip />
+    <description>CY376 Lab: Possible local network reconnaissance - multiple connection attempts in a short window (MITRE ATT&CK T1046/T1018)</description>
+    <mitre>
+      <id>T1046</id>
+      <id>T1018</id>
+    </mitre>
+  </rule>
+
+</group>
