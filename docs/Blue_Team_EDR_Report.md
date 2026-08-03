@@ -263,8 +263,24 @@ interview):
     `velociraptor config client` for use by
     `scripts/Install-VelociraptorClient.ps1` on the Windows endpoint.
 
-*[Remainder of this section — Windows agent enrollment, threat simulation, and
-evidence harvesting steps — appended once those phases are complete.]*
+13. On the Windows 11 endpoint (elevated PowerShell): applied audit policy hardening
+    (`Configure-AuditPolicy.ps1` — success/failure auditing for User Account
+    Management and Process Creation, plus command-line logging in process-creation
+    events); installed Sysmon 15.21 with the SwiftOnSecurity config
+    (`Install-Sysmon.ps1`); installed the Wazuh agent v4.14.7 pointed at the manager
+    (`Install-WazuhAgent.ps1`); installed the Velociraptor client
+    (`Install-VelociraptorClient.ps1`).
+14. Verified each agent independently rather than trusting service-running status
+    alone: the Wazuh agent ("WRLD") showed up as `"status": "active"` with a recent
+    `lastKeepAlive` via the manager's REST API; the Velociraptor client
+    (`C.b5f9e9bbc9506833`) was confirmed enrolled and checking in every 1-2 minutes
+    via the server's own frontend log, after an initial restart was needed (the
+    service's `Get-Service` status showed "Running" immediately post-install but no
+    corresponding OS process existed until it was manually restarted — worth noting
+    since a status check alone would have been misleading).
+
+*[Remainder of this section — threat simulation and evidence harvesting steps —
+appended once those phases are complete.]*
 
 ---
 
