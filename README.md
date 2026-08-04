@@ -44,7 +44,8 @@ See `docs/Blue_Team_EDR_Report.md` (Methodology section) for the full network di
 ├── configs/                 sysmonconfig.xml, Wazuh local_rules.xml, Velociraptor configs
 ├── scripts/                 Deployment & telemetry simulation automation
 ├── evidence/                Harvested alert JSON, VQL query output, screenshots
-└── docs/                    Final report (Markdown + PDF), presentation outline
+└── docs/                    Final report (Markdown + PDF + DOCX), presentation
+                             deck (PPTX + PDF) and outline
 ```
 
 ## How to Run
